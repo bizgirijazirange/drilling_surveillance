@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    drilling_surveillance_job:
+      name: drilling_surveillance_job_${bundle.target}
+      
+      tasks:
+        - task_key: bronze_dq_checks
+          notebook_task:
+            notebook_path: ../src/main_notebook.ipynb
+            source: WORKSPACE
+          timeout_seconds: 0
+          
+      max_concurrent_runs: 1
+      performance_target: PERFORMANCE_OPTIMIZED
+      
+      queue:
+        enabled: true
+        
+      email_notifications:
+        no_alert_for_skipped_runs: false

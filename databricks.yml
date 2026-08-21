@@ -1,0 +1,52 @@
+bundle:
+  name: drilling_surveillance
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog name
+    default: main
+  schema:
+    description: Schema name for tables
+    default: drilling_surveillance
+
+workspace:
+  root_path: ~/.bundle/${bundle.name}/${bundle.target}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-0e16f724-a5aa.cloud.databricks.com
+    variables:
+      catalog: dev
+      schema: drilling_surveillance
+
+  stg:
+    mode: development
+    workspace:
+      host: https://dbc-0e16f724-a5aa.cloud.databricks.com
+    variables:
+      catalog: staging
+      schema: drilling_surveillance
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-0e16f724-a5aa.cloud.databricks.com
+    variables:
+      catalog: main
+      schema: drilling_surveillance
+    resources:
+      jobs:
+        drilling_surveillance_job:
+          trigger:
+            periodic:
+              interval: 1
+              unit: HOURS
+            pause_status: UNPAUSED
+    run_as:
+      user_name: girija.zirange@bizmetric.com

@@ -1,0 +1,15 @@
+environment: dev
+
+table_name: oil.bronze.drilling_surveillance_raw
+
+thresholds:
+  null_percentage: 1.0
+  duplicate_percentage: 1.0
+  records_per_minute_percentage: 1.0
+  invalid_timestamp_percentage: 1.0
+  late_record_percentage: 1.0
+  sentinel_percentage: 1.0
+  rescued_data_percentage: 1.0
+
+expected_records_per_minute: 6
+late_threshold_hours: 72
