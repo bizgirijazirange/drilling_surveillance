@@ -22,27 +22,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
+      - name: Set up Databricks CLI
+        uses: databricks/setup-cli@main
 
-      - name: Install Databricks CLI
-        run: |
-          pip install databricks-cli
-          databricks --version
-
-      - name: Configure Databricks CLI
+      - name: Validate bundle for ${{ matrix.target }}
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-        run: |
-          echo "[DEFAULT]" > ~/.databrickscfg
-          echo "host = $DATABRICKS_HOST" >> ~/.databrickscfg
-          echo "token = $DATABRICKS_TOKEN" >> ~/.databrickscfg
-          chmod 600 ~/.databrickscfg
-
-      - name: Validate bundle for ${{ matrix.target }}
         run: |
           cd "$GITHUB_WORKSPACE"
           databricks bundle validate --strict --target ${{ matrix.target }}
