@@ -36,7 +36,6 @@ jobs:
     if: always() && (needs.validate-input.result == 'success' || github.event_name == 'push')
     environment:
       name: production
-      url: ${{ secrets.DATABRICKS_HOST }}
     
     steps:
       - name: Checkout code
