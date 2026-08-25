@@ -1,0 +1,11 @@
+# Core dependencies
+pyspark>=3.5.0
+pandas>=2.0.0
+
+# Testing dependencies
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: Add your project-specific dependencies below
+# databricks-sql-connector>=2.9.0
+# mlflow>=2.8.0

@@ -1,18 +1,53 @@
-name: CI - Bundle Validation
+name: CI - Pull Request Validation
 
 on:
   pull_request:
     branches:
       - main
       - develop
-  push:
-    branches:
-      - feature/**
 
 jobs:
-  validate:
-    name: Validate Bundle Configuration
+  test:
+    name: Unit Tests
     runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest pytest-cov
+
+      - name: Run unit tests
+        run: |
+          # Run pytest if tests directory exists
+          if [ -d "tests" ]; then
+            pytest tests/ -v --cov=src --cov-report=xml --cov-report=term
+          else
+            echo "No tests directory found. Skipping unit tests."
+            echo "Create tests/ directory and add your test files."
+          fi
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+          retention-days: 30
+
+  validate:
+    name: Bundle Validation
+    runs-on: ubuntu-latest
+    needs: test  # Run after tests pass
     
     strategy:
       matrix:
@@ -35,6 +70,9 @@ jobs:
 
       - name: Generate bundle summary
         if: matrix.target == 'dev'
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
           databricks bundle summary --target dev > bundle-summary.txt
           cat bundle-summary.txt

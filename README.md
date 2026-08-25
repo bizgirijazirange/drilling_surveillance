@@ -146,13 +146,16 @@ databricks bundle deploy --help
 
 ## CI/CD Automation
 
-This project includes automated deployment via GitHub Actions. See [CICD_SETUP.md](./CICD_SETUP.md) for complete setup instructions.
+This project includes automated deployment via GitHub Actions with separate workflows for staging and production. See [CICD_SETUP.md](./CICD_SETUP.md) for complete setup instructions.
 
-**Quick Summary:**
-* Pull requests trigger validation for all environments
-* Push to `develop` deploys to staging
-* Push to `main` deploys to production
-* Manual deployments available via GitHub Actions UI
+**Workflows:**
+* **CI:** Pull requests run unit tests + bundle validation
+* **Staging:** Push to `develop` → auto-deploy to staging
+* **Production:** Push to `main` → auto-deploy to production (with safety checks)
+
+**Manual Deployments:**
+* Staging: One-click deployment via GitHub Actions UI
+* Production: Requires confirmation + mandatory reason for audit trail
 
 ## Learn More
 
